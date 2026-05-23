@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Theme-Matching Slim Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 9999px;
+  border: 1px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a #0d0d0d;
+}
+
+@keyframes scan-sweep {
+  0% {
+    top: 5%;
+  }
+  50% {
+    top: 95%;
+  }
+  100% {
+    top: 5%;
+  }
+}
+
+@keyframes progress-fill-custom {
+  0% {
+    width: 5%;
+  }
+  40% {
+    width: 45%;
+  }
+  80% {
+    width: 85%;
+  }
+  100% {
+    width: 98%;
+  }
+}
+
+.animate-scan-sweep {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, #F43F5E, transparent);
+  box-shadow: 0 0 15px #F43F5E, 0 0 5px #F43F5E;
+  animation: scan-sweep 3s infinite ease-in-out;
+}
+
+.animate-progress-fill-custom {
+  animation: progress-fill-custom 8s infinite ease-in-out;
+}
+
+/* Print Overrides to isolate the Prescription Diagnostics block */
+@media print {
+  /* Hide unnecessary UI elements */
+  .no-print,
+  header,
+  footer,
+  aside,
+  button,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Reset layout constraints for full page scroll printing */
+  html, body, #root, .h-\[100dvh\], main, .flex-1 {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure container expands fully */
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make the prescription diagnostics block borderless and flat */
+  section.flex-1 {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Ensure elements take full width */
+  .flex-1 {
+    flex: none !important;
+    width: 100% !important;
+  }
+
+  /* High contrast text color overrides */
+  h2, h3, p, span, td, th {
+    color: black !important;
+  }
+
+  .text-white {
+    color: black !important;
+  }
+
+  .text-zinc-400 {
+    color: #444444 !important;
+  }
+
+  .text-zinc-500 {
+    color: #555555 !important;
+  }
+
+  .text-zinc-700 {
+    color: #888888 !important;
+  }
+
+  /* Style tables for clean print presentation */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+  }
+  
+  th, td {
+    border-bottom: 1px solid #cccccc !important;
+    color: black !important;
+    background: transparent !important;
+    padding: 10px 8px !important;
+  }
+
+  tr {
+    background: transparent !important;
+  }
+
+  /* Style dosage badge overlays */
+  span.bg-\[\#242424\] {
+    background: #f3f4f6 !important;
+    color: black !important;
+    border: 1px solid #d1d5db !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Grid layout adjustments */
+  .grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* Diagnostic card element background overrides */
+  .bg-\[\#181818\],
+  .bg-\[\#151515\],
+  .bg-\[\#121212\],
+  .bg-\[\#1F1F1F\] {
+    background: #f9fafb !important;
+    border: 1px solid #e5e7eb !important;
+  }
+
+  /* Vitals/BP highlight text overrides */
+  .text-rose-400,
+  .text-blue-400 {
+    color: black !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Smart Prescription Reader",
+  "description": "Extracts medicine names and dosage timings from prescription images and creates a daily medication routine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
