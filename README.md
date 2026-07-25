@@ -9,7 +9,7 @@ Powered by **Google Gemini** (with multi-model fallback safety), **Clerk Authent
 ## ✨ Features
 
 - **🔑 Bespoke Clinical Auth (Clerk-powered)**: Bespoke dark-themed registration, login (Google OAuth and Email/Password), and dynamic 6-digit email OTP verification.
-- **🧠 Multi-Model Fallback Engine**: Uses `gemini-3.5-flash` as the main OCR parsing model to avoid rate limits, falling back automatically to `gemini-3.1-pro-preview`, `gemini-2.5-flash`, and `gemini-1.5-flash` in sequence.
+- **🧠 Multi-Model Fallback Engine**: Uses `gemini-3.5-flash` as the main OCR parsing model to avoid rate limits, falling back automatically to `gemini-3.1-pro-preview`.
 - **📊 Vitals & Trend Analytics**: Extracts blood pressure readings dynamically and plots them on a custom SVG trend-line chart (Systolic & Diastolic tracks) alongside aggregated historical blood test requests.
 - **🖨️ Clean Print Engine**: Print media css overrides allow users to print only the core prescription diagnostics sheet in high-contrast black-on-white, hiding all web navigations, sidebars, and dashboard control buttons.
 - **🔒 Secure Backend Proxy**: Secure Express.js wrapper that protects API keys and handles Neon DB transactions.
@@ -54,13 +54,9 @@ Run the SQL bootstrap script found in [production/schema.sql](file:///c:/MY%20PR
 - `blood_tests` (Extracted diagnostic orders)
 
 ### 4. Run the Application
-Open two terminals to run the backend proxy and frontend concurrently:
+Start both the backend server and frontend client concurrently with a single command:
 
 ```bash
-# Terminal 1: Run Express Backend Server (Port 3001)
-npx tsx production/server.ts
-
-# Terminal 2: Run Vite Dev Client (Port 3000)
 npm run dev
 ```
 

@@ -141,7 +141,7 @@ app.post("/api/analyze-prescription", requireAuth, async (req, res) => {
     const sql = getDbClient();
 
     // Multi-model fallback chain to handle rate limits / quota issues on free tier keys
-    const models = ["gemini-3.5-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash", "gemini-1.5-flash"];
+    const models = ["gemini-3.5-flash", "gemini-3.1-pro-preview"];
     let rawResponseText = "";
     let lastError = null;
 

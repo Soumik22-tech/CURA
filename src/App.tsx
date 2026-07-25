@@ -246,12 +246,14 @@ export default function App() {
       if (!response.ok) {
         let errorMsg = `Server error (${response.status})`;
         try {
-          const errorData = await response.json();
-          errorMsg = errorData.error || errorData.message || errorMsg;
-        } catch {
           const text = await response.text();
-          if (text) errorMsg = text.slice(0, 200);
-        }
+          try {
+            const errorData = JSON.parse(text);
+            errorMsg = errorData.error || errorData.message || errorMsg;
+          } catch {
+            if (text) errorMsg = text.slice(0, 200);
+          }
+        } catch {}
         throw new Error(errorMsg);
       }
 
