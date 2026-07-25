@@ -244,8 +244,15 @@ export default function App() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to analyze prescription on backend.");
+        let errorMsg = `Server error (${response.status})`;
+        try {
+          const errorData = await response.json();
+          errorMsg = errorData.error || errorData.message || errorMsg;
+        } catch {
+          const text = await response.text();
+          if (text) errorMsg = text.slice(0, 200);
+        }
+        throw new Error(errorMsg);
       }
 
       const resData = await response.json();

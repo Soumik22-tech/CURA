@@ -378,8 +378,8 @@ app.delete("/api/prescriptions/:id", requireAuth, async (req, res) => {
   }
 });
 
-if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
-  app.listen(PORT, () => {
+if (!process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", () => {
     console.log(`Backend securely operational on port ${PORT}`);
   });
 }
